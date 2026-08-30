@@ -79,4 +79,7 @@ data/metadata/
 metadata_with_all_splits_clean.csv
 
 # Documents/results that are not source code
+some_results.docxdesktop.ini
+*.swp
+desktop.ini
 some_results.docx
