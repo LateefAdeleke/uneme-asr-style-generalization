@@ -9,6 +9,8 @@ checkpoints/
 logs/
 wandb/
 runs/
+results_wav2vec_mms/
+*.swps
 
 # Python
 __pycache__/
@@ -34,3 +36,47 @@ Thumbs.db
 
 # Jupyter
 .ipynb_checkpoints/
+
+# Large audio/data
+*.wav
+*.mp3
+*.flac
+*.m4a
+
+# Generated artifact files
+data/.artifact_work/
+.artifact_work/
+
+# Dependencies
+node_modules/
+
+# Python environments/cache
+.venv/
+venv/
+.venv_old/
+__pycache__/
+env/
+*.pyc
+*.pyo
+
+# Training outputs
+checkpoints/
+checkpoint-*/
+outputs/
+runs/
+wandb/
+
+# Model/cache files
+.cache/
+huggingface/
+
+# Backups / temporary files
+une_project_backup/
+~$*
+
+# Current/temporary dataset split CSVs
+data/metadata/
+metadata_with_all_splits_clean.csv
+
+# Documents/results that are not source code
+some_results.docx
