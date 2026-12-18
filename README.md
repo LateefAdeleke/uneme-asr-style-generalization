@@ -6,7 +6,7 @@ Which training strategy best supports a small documentation corpus containing na
 
 ## Main results
 
-Each value below is an equal-weight mean of naturalistic and constrained corpus error rates, not a pooled rate or utterance average. Lower is better.
+Each value below is an equal-weight mean of naturalistic and constrained corpus error rates. Lower is better.
 
 | Mixed Uneme training | Primary 42 CER | Replication 43 CER | Primary 42 WER | Replication 43 WER |
 |---|---:|---:|---:|---:|
@@ -15,7 +15,7 @@ Each value below is an equal-weight mean of naturalistic and constrained corpus 
 | Shared FOCUS: direct | 41.1953% | 37.4517% | 86.64% | 81.80% |
 | Shared FOCUS: Yoruba sequential | 35.7588% | 36.0979% | 80.28% | 80.11% |
 
-Shared FOCUS sequential mixed training has the lowest style-mean CER and WER among the 12 conditions **in both seeds**. Some finer rankings vary: in seed 43, constrained-only shared FOCUS sequential has lower constrained CER than mixed (29.6380% versus 29.8804%). Shared FOCUS direct mixed reverses its mean-CER ordering against original direct mixed. No universal benefit of mixing or vocabulary replacement is claimed.
+Shared FOCUS sequential mixed training has the lowest style-mean CER and WER among the 12 conditions **in both seeds**. Some finer rankings vary: in seed 43, constrained-only shared FOCUS sequential has lower constrained CER than mixed (29.6380% versus 29.8804%). Shared FOCUS direct mixed reverses its mean-CER ordering against original direct mixed. 
 
 ![Style-stratified test matrix](study/figures/style_stratified_test_matrix.svg)
 
@@ -50,9 +50,9 @@ Current model training/evaluation used the separate [ASR toolkit](https://github
 | Constrained: careful repetitions | 1,707 | 1,705 | 215 | 210 |
 | Mixed union | 4,908 | 4,906 | 617 | 608 |
 
-Grouping uses session and original timestamp boundaries, with one frozen assignment shared across conditions. Speakers and sessions overlap across partitions: **this is not unseen-speaker/session evaluation**. Mixed rows are unions, not extra data. Two over-30-second constrained training clips are filtered; all test recordings and full errors are retained. Read speech is not included in the current constrained subset.
+Grouping uses session and original timestamp boundaries, with one frozen assignment shared across conditions. Speakers and sessions overlap across partitions. Mixed rows are unions of the constrained and naturalistic sets. Two over-30-second constrained training clips are filtered; all test recordings and full errors are retained. 
 
-The source stage uses a 200-hour cleaned **NaijaVoices Yoruba** subset (202,334 training rows; 998 fixed development rows), not the legacy Common Voice pilot. All tokenizer/FOCUS text comes from training transcripts only.
+The source stage uses a 200-hour cleaned **NaijaVoices Yoruba** subset (202,334 training rows; 998 fixed development rows). All tokenizer/FOCUS text comes from training transcripts only.
 
 ## Validation without training or private data
 
@@ -61,4 +61,4 @@ python -m unittest discover -s tests -v
 python study/tools/validate_results.py
 ```
 
-The public repository includes code and aggregate evidence only. It does not release Uneme recordings, transcripts, saved predictions, model weights, or the current manuscript. Consent/approval/access arrangements and the exact experimental toolkit revision remain author responsibilities; no permissions or revision hashes are invented here.
+The public repository includes code and aggregate evidence only. It does not release Uneme recordings, transcripts, saved predictions, model weights, or the current manuscript. 
