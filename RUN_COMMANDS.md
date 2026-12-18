@@ -38,5 +38,5 @@ This repeats the published two shortlisted mixed-model comparisons with 20,000 d
 
 ## Model training/evaluation
 
-Use the separate [ASR toolkit](https://github.com/LateefAdeleke/ASR), the saved experiment configs and checkpoints, and the frozen manifests. [Study protocol](study/protocol.json) and [reproducibility notes](docs/REPRODUCIBILITY.md) document requirements. This snapshot does not fabricate missing toolkit configs, checkpoints, data permissions or a training commit. Use the frozen partitions; do not regenerate a substitute benchmark.
+Use the separate [ASR toolkit](https://github.com/LateefAdeleke/ASR), the saved experiment configs and checkpoints, and the frozen manifests. [Study protocol](study/protocol.json) and [reproducibility notes](docs/REPRODUCIBILITY.md) document requirements. .
 
