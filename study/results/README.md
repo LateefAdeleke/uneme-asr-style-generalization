@@ -10,4 +10,4 @@
 - `row54_recurrence_counts.csv`: numeric recurrence diagnostics, with full reference/prediction text removed.
 - `provenance.json`: source summary hashes and audit scope.
 
-Scores and full errors are retained, including repetition. No outlier-adjusted ranking is provided. See [findings](../../docs/FINDINGS.md), [protocol](../protocol.json), and [commands](../../RUN_COMMANDS.md). Existing root `results/` tone/vowel artifacts are historical and outside the present paper.
+Scores and full errors are retained, including repetition. No outlier-adjusted ranking is provided. See [findings](../../docs/FINDINGS.md), [protocol](../protocol.json), and [commands](../../RUN_COMMANDS.md).

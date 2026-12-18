@@ -38,8 +38,5 @@ This repeats the published two shortlisted mixed-model comparisons with 20,000 d
 
 ## Model training/evaluation
 
-Use the separate [ASR toolkit](https://github.com/LateefAdeleke/ASR), the saved experiment configs and checkpoints, and the frozen manifests. [Study protocol](study/protocol.json) and [reproducibility notes](docs/REPRODUCIBILITY.md) document requirements. This snapshot does not fabricate missing toolkit configs, checkpoints, data permissions or a training commit. Do not run the historical split exporter to create a substitute benchmark.
+Use the separate [ASR toolkit](https://github.com/LateefAdeleke/ASR), the saved experiment configs and checkpoints, and the frozen manifests. [Study protocol](study/protocol.json) and [reproducibility notes](docs/REPRODUCIBILITY.md) document requirements. This snapshot does not fabricate missing toolkit configs, checkpoints, data permissions or a training commit. Use the frozen partitions; do not regenerate a substitute benchmark.
 
-## Historical pilot commands
-
-[Archived run commands](docs/legacy/RUN_COMMANDS.md) describe the legacy code only. Its config, decoder defaults, selection objectives and split regimes differ from the current study. The old backend's smoke test is not a reproduction of the reported paper scores.

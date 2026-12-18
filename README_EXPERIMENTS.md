@@ -1,6 +1,6 @@
 # Current study experiment design
 
-The current protocol replaces the older E1–E12 pilot framing. Both speech styles are primary evaluation components, not separate primary/auxiliary benchmarks.
+Both speech styles are primary evaluation components of the latest study.
 
 ## Research questions
 
@@ -36,4 +36,3 @@ Both paths lowercase and use NFC while retaining punctuation/diacritics. Shared 
 
 The held-out units are timestamp groups, not speakers/sessions. Mixed training contains more target audio than either individual style. Source checkpoint selection steps and optimization exposure differ. Yoruba is the only source language in the present paper. Joint training and source scaling are exploratory development evidence; no joint test ranking or shared-FOCUS joint result is claimed. Edoid pooling and legacy tone/vowel/CTC outputs are outside this paper's main evidence.
 
-Archived experiment plans: [legacy README_EXPERIMENTS](docs/legacy/README_EXPERIMENTS.md). Legacy registry values are preserved rather than silently rewritten to pretend the pilot backend produced these results.

@@ -31,7 +31,16 @@ Shared FOCUS sequential mixed training has the lowest style-mean CER and WER amo
 - [Data access and governance](docs/DATA_ACCESS.md)
 - [Repository and experiment provenance](docs/REPRODUCIBILITY.md)
 
-Current model training/evaluation used the separate [ASR toolkit](https://github.com/LateefAdeleke/ASR). The older `src/asr_pipeline` code and E1–E12 registries are retained for historical pilot work; they do **not** implement or reproduce the complete current protocol. Historical Common Voice, MMS/wav2vec2, tone/vowel and auxiliary-split artifacts are not evidence for the present paper's main claims. [Archived pilot documentation](docs/legacy/README.md) is labeled accordingly.
+Current model training/evaluation used the separate [ASR toolkit](https://github.com/LateefAdeleke/ASR). This repository contains only the latest study's protocol, aggregate evidence, figures, and analysis tools. It does not yet bundle the exact training-time toolkit checkout or executable training configurations; see [reproducibility requirements](docs/REPRODUCIBILITY.md).
+
+## Repository contents
+
+- `study/protocol.json`: recorded experiment settings and frozen test-manifest hashes.
+- `study/results/`: both seeds' aggregate results, means, audit counts and bootstrap intervals.
+- `study/figures/`: the test matrix and development-to-test stability figure.
+- `study/tools/`: result validation, prediction audits, paired bootstrap and figure generation.
+- `tests/`: tests for the current analysis tools.
+- `docs/`: findings, data access and reproducibility.
 
 ## Fixed Uneme partitions
 
