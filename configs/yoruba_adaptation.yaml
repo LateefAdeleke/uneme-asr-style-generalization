@@ -1,3 +1,4 @@
+# LEGACY PILOT ONLY: not the current paper protocol; see study/protocol.json.
 run:
   experiment_id: "yoruba_pretrain_whisper_small"
   description: "Adapt openai/whisper-small on the public Common Voice Yoruba corpus"
@@ -45,3 +46,4 @@ training:
 runtime:
   smoke_test: false
   smoke_max_rows: 8
+

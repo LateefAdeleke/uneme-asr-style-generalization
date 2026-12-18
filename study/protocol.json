@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "primary_seed": 42,
+  "replication_seed": 43,
+  "source_stage_seed": 42,
+  "question": "Which composition and adaptation strategy best supports style-diverse low-resource documentation ASR?",
+  "toolkit": {
+    "repository": "https://github.com/LateefAdeleke/ASR",
+    "experiment_revision": null,
+    "revision_status": "Must be recovered from the actual experiment checkout; do not substitute this repository HEAD"
+  },
+  "datasets": {
+    "uneme": {
+      "styles": {
+        "naturalistic": "Naturalistic discourse",
+        "constrained": "Careful repetitions; read speech is not included"
+      },
+      "manifest_root": "data/metadata/style_controlled",
+      "counts": {
+        "naturalistic": {
+          "train_manifest": 3201,
+          "train_processed": 3201,
+          "dev": 402,
+          "test": 398
+        },
+        "constrained": {
+          "train_manifest": 1707,
+          "train_processed": 1705,
+          "dev": 215,
+          "test": 210
+        },
+        "mixed": {
+          "train_manifest": 4908,
+          "train_processed": 4906,
+          "dev": 617,
+          "test": 608
+        }
+      },
+      "split_seed": 42,
+      "groups": 4484,
+      "test_groups": 444,
+      "paired_test_style_groups": 164,
+      "sessions": 15,
+      "speaker_or_session_disjoint": false
+    },
+    "yoruba": {
+      "source": "Cleaned NaijaVoices Yoruba; not the legacy Common Voice pilot",
+      "hours": 200,
+      "train_manifest_rows": 202334,
+      "development_rows": 998,
+      "selection_steps": {
+        "original_tokenizer": 8000,
+        "shared_focus": 2700
+      }
+    }
+  },
+  "models": {
+    "backbone": "openai/whisper-small",
+    "original_vocabulary": 51865,
+    "shared_focus_vocabulary": 5704,
+    "learned_bpe_pieces": 4096,
+    "inherited_special_tokens": 1608,
+    "language_prefix": "yo",
+    "task": "transcribe",
+    "shared_text_rows": 207242,
+    "shared_text_policy": "202334 Yoruba training transcripts + 4908 mixed Uneme training transcripts, each once; no development/test text"
+  },
+  "training": {
+    "target_learning_rate": 2e-05,
+    "source_learning_rate": 3e-05,
+    "max_steps": 10000,
+    "train_batch_size": 30,
+    "gradient_accumulation": 2,
+    "eval_batch_size": 16,
+    "dropout": 0.05,
+    "attention_dropout": 0.05,
+    "activation_dropout": 0.05,
+    "mask_time_prob": 0.05,
+    "mask_feature_prob": 0.05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "scheduler": "linear",
+    "max_grad_norm": 1.0,
+    "logging_steps": 25,
+    "eval_steps": 100,
+    "save_steps": 100,
+    "save_total_limit": 2,
+    "early_stopping_patience": 10,
+    "early_stopping_delay_ratio": 0,
+    "precision": "bf16",
+    "optimizer": "adamw_torch_fused",
+    "selection": {
+      "naturalistic": "cer",
+      "constrained": "cer",
+      "mixed": "balanced_cer"
+    },
+    "historical_exception": "Original direct naturalistic seed 42 used patience 100; retrospective patience 10 retains selected step 2000"
+  },
+  "preprocessing": {
+    "original": {
+      "lowercase": true,
+      "remove_punctuation": false,
+      "unicode_normalize": "NFC",
+      "custom_replacements": {}
+    },
+    "sharedfocus": {
+      "lowercase": true,
+      "remove_punctuation": false,
+      "unicode_normalize": "NFC",
+      "custom_replacements": {
+        "\u00a0": " "
+      }
+    }
+  },
+  "decoding": {
+    "batch_size": 16,
+    "num_beams": 1,
+    "max_length": 225,
+    "bf16": true
+  },
+  "frozen_test_manifests": {
+    "naturalistic": {
+      "count": 398,
+      "sha256": "8144e16da1e4a9149006f2294815c3e6e0a1305deb8dcecdf6fad42590725d06"
+    },
+    "constrained": {
+      "count": 210,
+      "sha256": "3f784478d957fa5fc0e267f1ca606928cb9192cced88991448cdd1aec9f61fd1"
+    }
+  },
+  "audit_status": "All 48 prediction CER/WER pairs and 24 style means independently verified; same references/order across seeds; raw predictions not distributed here",
+  "bootstrap": {
+    "primary_only": true,
+    "seed": 20261218,
+    "replicates": 20000,
+    "interval": "pointwise 95% percentile",
+    "resampling": "within session x group-style-presence strata, with shared group multiplicities across models and both styles",
+    "groups": 444,
+    "paired_style_groups": 164,
+    "strata": 20,
+    "singleton_strata": 2
+  },
+  "data_release": {
+    "audio": false,
+    "transcripts": false,
+    "predictions": false,
+    "model_weights": false,
+    "consent_or_approval_claim": "No public release permission asserted"
+  }
+}

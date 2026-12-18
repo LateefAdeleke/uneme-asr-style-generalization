@@ -1,39 +1,7 @@
-# Yoruba Checkpoint Transcription
+# Yoruba transcription helper: legacy utility
 
-This is the minimal setup for transcribing Yoruba audio with Lateef's best Whisper checkpoint (This checkpoint achieves 0.3 CER):
+`scripts/transcribe_yoruba_checkpoint.py` is retained for historical transcription. Its default checkpoint path and Common Voice pilot configuration do not identify the source checkpoint used in the current paper. No current CER is assigned to that default.
 
-`/workspace/storage/results/yoruba_pretrain/checkpoint-3520`
+For the current study, original-tokenizer Yoruba 200h source selection is step 8,000 (14.5721% development CER / 37.28% WER); shared-FOCUS source selection is step 2,700 (16.1850% / 41.31%). Different tokenizers and generations must use their corresponding saved processors/configurations. See [recorded protocol](study/protocol.json). Model weights are not released here.
 
-## 1) Install dependencies
-
-```bash
-pip install torch transformers librosa soundfile sentencepiece numpy
-```
-
-If audio decoding is incomplete on your machine, also install `ffmpeg`.
-
-## 2) Transcribe one audio file
-
-```bash
-python scripts/transcribe_yoruba_checkpoint.py /path/to/audio.wav
-```
-
-## 3) Transcribe a folder of audio files
-
-```bash
-python scripts/transcribe_yoruba_checkpoint.py /path/to/audio_folder --output-csv yoruba_transcriptions.csv
-```
-
-## 4) Use a different checkpoint path
-
-```bash
-python scripts/transcribe_yoruba_checkpoint.py /path/to/audio.wav --checkpoint /path/to/checkpoint
-```
-
-## Notes
-
-- The script forces Yoruba transcription with `language="yo"` and `task="transcribe"`.
-- Supported audio extensions: `.wav`, `.mp3`, `.flac`, `.m4a`, `.ogg`, `.opus`
-- For a folder input, the script prints each transcription and can also save a CSV with:
-  - `audio_path`
-  - `transcription`
+Historical usage is preserved in the [archived transcription guide](docs/legacy/README_TRANSCRIBE_YORUBA.md). Using this utility is a separate inference action, not the frozen study evaluation recipe.

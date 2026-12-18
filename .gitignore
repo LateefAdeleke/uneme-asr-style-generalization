@@ -3,7 +3,7 @@ data/audio/
 data/careful_audio/
 
 # Results and checkpoints
-results/
+/results/
 outputs/
 checkpoints/
 logs/
@@ -79,7 +79,22 @@ data/metadata/
 metadata_with_all_splits_clean.csv
 
 # Documents/results that are not source code
-some_results.docxdesktop.ini
 *.swp
 desktop.ini
 some_results.docx
+
+
+# Credentials and private materials
+/ssh
+/ssh.pub
+/ssh_key/
+*.pem
+*.key
+.env
+.env.*
+!.env.example
+# Do not publish raw current-study data or prediction text
+/study/private/
+/study/raw/
+*_predictions.jsonl
+/modeled_audio/

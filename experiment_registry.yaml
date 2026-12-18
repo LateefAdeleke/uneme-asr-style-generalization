@@ -1,3 +1,4 @@
+# LEGACY PILOT ONLY: not the current paper protocol; see study/protocol.json.
 experiments:
   E1:
     experiment_id: "E1_nat2nat_main_noXfer"
@@ -139,6 +140,34 @@ experiments:
     test_manifest: "data/metadata/mixed_to_constrained_aux/test_constrained.csv"
     output_dir: "results/E10_mix2cons_aux_xfer"
 
+  E11:
+    experiment_id: "E11_cons2cons_aux_noXfer"
+    description: "Constrained-only training evaluated on constrained speech"
+    split_regime: "mixed_to_constrained_aux"
+    model_family: "whisper"
+    transfer_condition: "no_transfer"
+    train_condition: "constrained"
+    dev_condition: "constrained"
+    test_condition: "constrained"
+    train_manifest: "data/metadata/mixed_to_constrained_aux/train_constrained.csv"
+    dev_manifest: "data/metadata/mixed_to_constrained_aux/dev_constrained.csv"
+    test_manifest: "data/metadata/mixed_to_constrained_aux/test_constrained.csv"
+    output_dir: "results/E11_cons2cons_aux_noXfer"
+
+  E12:
+    experiment_id: "E12_cons2cons_aux_xfer"
+    description: "Transfer + constrained-only training evaluated on constrained speech"
+    split_regime: "mixed_to_constrained_aux"
+    model_family: "whisper"
+    transfer_condition: "cross_lingual_transfer"
+    train_condition: "constrained"
+    dev_condition: "constrained"
+    test_condition: "constrained"
+    train_manifest: "data/metadata/mixed_to_constrained_aux/train_constrained.csv"
+    dev_manifest: "data/metadata/mixed_to_constrained_aux/dev_constrained.csv"
+    test_manifest: "data/metadata/mixed_to_constrained_aux/test_constrained.csv"
+    output_dir: "results/E12_cons2cons_aux_xfer"
+
 defaults:
   model_family: "whisper"
   transfer_condition: "no_transfer"
@@ -163,6 +192,18 @@ models:
     model_type: "ctc"
     pretrained_model_name_or_path: "facebook/wav2vec2-xls-r-300m"
     processor_name_or_path: "facebook/wav2vec2-xls-r-300m"
+    use_pretrained_tokenizer: false
+    ctc_label_mode: "character"
+    target_lang: null
+    use_fp16: true
+
+  mms_ctc:
+    model_type: "ctc"
+    pretrained_model_name_or_path: "facebook/mms-1b-all"
+    processor_name_or_path: "facebook/mms-1b-all"
+    use_pretrained_tokenizer: false
+    ctc_label_mode: "grapheme"
+    target_lang: null
     use_fp16: true
 
 transfer_setups:
@@ -173,7 +214,8 @@ transfer_setups:
 
   cross_lingual_transfer:
     enabled: true
-    source_checkpoint: "source_checkpoint: "results_whisper/yoruba_pretrain/checkpoint-3520""
+    # TEMPORARY for pipeline validation only: replace with the saved Yoruba-adapted Whisper checkpoint before real E6-E12 runs.
+    source_checkpoint: "results_whisper/yoruba_pretrain/checkpoint-3520"
     notes: "Initialize from cross-lingually adapted checkpoint before target-language fine-tuning"
 
 training:
@@ -210,3 +252,4 @@ reporting:
   main_plot_path: "results/figures/main_comparison.png"
   transfer_plot_path: "results/figures/transfer_comparison.png"
   auxiliary_plot_path: "results/figures/auxiliary_comparison.png"
+

@@ -1,0 +1,13 @@
+evaluation,seed42_that_is_count,seed43_that_is_count,seed42_prediction_characters,seed43_prediction_characters,seed42_character_edits,seed43_character_edits,seed43_cer_contribution_pp,seed43_share_of_test_edits_percent,repeated_tokens,adjacent_phrase_count,phrase
+original_direct_train-naturalistic_test-constrained,0,0,39,36,18,21,0.3393665158371041,0.7876969242310577,0,0,
+original_direct_train-constrained_test-constrained,0,0,43,39,16,13,0.21008403361344538,0.6860158311345647,0,0,
+original_direct_train-mixed_test-constrained,0,0,34,42,18,15,0.24240465416936005,0.7606490872210954,0,0,
+original_transfer_train-naturalistic_test-constrained,0,0,36,35,14,15,0.24240465416936005,0.5903187721369539,0,0,
+original_transfer_train-constrained_test-constrained,0,0,45,45,20,18,0.2908855850032321,0.9419152276295133,0,0,
+original_transfer_train-mixed_test-constrained,0,0,37,41,19,13,0.21008403361344538,0.6690684508492023,0,0,
+sharedfocus_direct_train-naturalistic_test-constrained,69,1,581,51,554,20,0.32320620555914675,0.7555723460521345,0,0,
+sharedfocus_direct_train-constrained_test-constrained,0,0,43,42,18,16,0.2585649644473174,0.827300930713547,0,0,
+sharedfocus_direct_train-mixed_test-constrained,68,0,579,45,550,14,0.22624434389140272,0.7253886010362695,0,0,
+sharedfocus_transfer_train-naturalistic_test-constrained,0,0,40,41,13,15,0.24240465416936005,0.5809450038729667,0,0,
+sharedfocus_transfer_train-constrained_test-constrained,0,0,40,39,18,18,0.2908855850032321,0.9814612868047983,0,0,
+sharedfocus_transfer_train-mixed_test-constrained,0,0,40,46,13,15,0.24240465416936005,0.8112493239588967,0,0,

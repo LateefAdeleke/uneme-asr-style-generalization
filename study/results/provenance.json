@@ -1,0 +1,10 @@
+{
+  "primary_job": 2809943,
+  "replication_job": 2861237,
+  "source_summaries_sha256": {
+    "42": "bdb9a602a161debce8b3c912e870d60cd19c5dbed219c323fc85f41df2e89bbd",
+    "43": "27bf0cf30108005d0ccd5c64d68ec8e4dca7d4bf04fe327f1efafc92fac7e92f"
+  },
+  "schema": "CER/WER in CSVs are fractions unless column names explicitly say percent or pp",
+  "audit": "Metric and prediction-order verification; remote model identities recorded by experiment protocol, not freshly rehashed by the download audit"
+}

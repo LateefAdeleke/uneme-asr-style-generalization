@@ -1,3 +1,4 @@
+# LEGACY PILOT ONLY: not the current paper protocol; see study/protocol.json.
 experiments:
   E1:
     experiment_id: "E1_nat2nat_main_noXfer"
@@ -251,3 +252,4 @@ reporting:
   main_plot_path: "results/figures/main_comparison.png"
   transfer_plot_path: "results/figures/transfer_comparison.png"
   auxiliary_plot_path: "results/figures/auxiliary_comparison.png"
+

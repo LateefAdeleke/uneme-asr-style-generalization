@@ -1,0 +1,1 @@
+No new license or data-release permission is asserted by this update. Check the licenses/terms of the separate ASR toolkit, model and source datasets. Repository ownership does not itself establish consent to distribute recordings, transcripts or speaker information.

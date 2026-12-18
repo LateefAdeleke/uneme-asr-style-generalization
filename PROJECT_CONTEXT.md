@@ -1,19 +1,9 @@
-Master metadata:
-data/metadata/master/metadata_with_all_splits_clean.csv
+# Current project context
 
-Split folders:
-data/metadata/main/
-data/metadata/reverse_aux/
-data/metadata/mixed_to_constrained_aux/
+Current evidence is the two-seed Whisper-small composition/adaptation study in `study/`, using the separate LateefAdeleke/ASR toolkit. `study/protocol.json` is the recorded study specification, not an executable replacement for that toolkit's Hydra configs. The experiment toolkit commit is not yet established.
 
-Audio roots:
-data/audio/
-data/careful_audio/
+Private frozen manifests live under `data/metadata/style_controlled/`: naturalistic, constrained and mixed `*_train.csv`, `*_dev.csv`, `*_test.csv`. They are not distributed. Read paths from `audio_path`; do not invent alternate audio directories or regenerate/reassign frozen splits. Apply only the recorded audio override when using the original toolkit configuration.
 
-All scripts should read audio paths from the `audio_path` column and should not hardcode alternate audio directories.
+Naturalistic is discourse; constrained is careful repetitions only. Speakers/sessions overlap; groups are defined by exact original session/timestamp boundaries. Seed 42 is primary, 43 replication. Own-style development CER selects individual models; balanced development CER selects mixed models. Both test styles are primary reporting components. Official scores, full predictions and repetition errors remain intact.
 
-Important:
-- Always read paths from the audio_path column
-- Do not hardcode alternate audio directories
-- Main split is the primary benchmark
-- reverse_aux and mixed_to_constrained_aux are supplementary
+`main`, `reverse_aux`, `mixed_to_constrained_aux`, E1–E12 and the bundled pipeline are legacy pilot interfaces, not the current paper protocol. Preserve historical artifacts and label them accurately. Do not attribute old phonological analyses to new checkpoints. Never commit credentials, raw recordings, transcripts, prediction text, private absolute paths or unapproved manuscript content.

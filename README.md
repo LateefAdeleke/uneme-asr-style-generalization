@@ -1,309 +1,55 @@
-# ASR Experiment Plan: Speech Style Generalization
+# Uneme ASR: composition, adaptation and style generalization
 
-## Overview
+Which training strategy best supports a small documentation corpus containing naturalistic discourse and careful repetitions? The current study holds Whisper-small's backbone fixed and compares target composition, Yoruba audio adaptation, and shared vocabulary/FOCUS initialization.
 
-This project investigates how "speech style affects the generalization of ASR models" in low-resource language documentation settings.
+**Seed 42 is the primary test result; seed 43 is target-training replication.** Four strategies × three Uneme training compositions × two evaluation styles × two seeds give 48 test evaluations. Source checkpoints and shared initialization remain fixed across target seeds; this is not full-pipeline replication.
 
-### Core Hypothesis
+## Main results
 
-> ASR models trained on constrained speech (e.g., read or careful speech) do "not reliably generalize" to realistic naturalistic speech (e.g., narratives, interviews), even when cross-lingual transfer is applied.
+Each value below is an equal-weight mean of naturalistic and constrained corpus error rates, not a pooled rate or utterance average. Lower is better.
 
----
+| Mixed Uneme training | Primary 42 CER | Replication 43 CER | Primary 42 WER | Replication 43 WER |
+|---|---:|---:|---:|---:|
+| Original tokenizer: direct | 39.8912% | 38.1572% | 83.78% | 83.62% |
+| Original tokenizer: Yoruba sequential | 39.9994% | 37.6760% | 85.61% | 83.90% |
+| Shared FOCUS: direct | 41.1953% | 37.4517% | 86.64% | 81.80% |
+| Shared FOCUS: Yoruba sequential | 35.7588% | 36.0979% | 80.28% | 80.11% |
 
-## Dataset Summary
+Shared FOCUS sequential mixed training has the lowest style-mean CER and WER among the 12 conditions **in both seeds**. Some finer rankings vary: in seed 43, constrained-only shared FOCUS sequential has lower constrained CER than mixed (29.6380% versus 29.8804%). Shared FOCUS direct mixed reverses its mean-CER ordering against original direct mixed. No universal benefit of mixing or vocabulary replacement is claimed.
 
-The dataset consists of:
-*about 7hours 
-* ~7,900 utterances
-* Two coarse speech styles:
+![Style-stratified test matrix](study/figures/style_stratified_test_matrix.svg)
 
-  * Naturalistic (narratives, interviews)
-  * Constrained (careful speech, read speech)
+![Development-to-test stability](study/figures/development_test_stability.svg)
 
-### Key Characteristics
+## Current evidence and reproduction
 
-* Naturalistic speech: multiple speakers
-* Constrained speech: limited speakers
-* All splits are:
+- [Experiment design and fixed recipes](README_EXPERIMENTS.md)
+- [Machine-readable protocol](study/protocol.json)
+- [Verified aggregate results and audits](study/results/README.md)
+- [Evaluation and analysis commands](RUN_COMMANDS.md)
+- [Interpretation, uncertainty and repetition](docs/FINDINGS.md)
+- [Data access and governance](docs/DATA_ACCESS.md)
+- [Repository and experiment provenance](docs/REPRODUCIBILITY.md)
 
-  * utterance-disjoint
-  * speaker-disjoint (where applicable)
-  * path-resolved via `audio_path`
+Current model training/evaluation used the separate [ASR toolkit](https://github.com/LateefAdeleke/ASR). The older `src/asr_pipeline` code and E1–E12 registries are retained for historical pilot work; they do **not** implement or reproduce the complete current protocol. Historical Common Voice, MMS/wav2vec2, tone/vowel and auxiliary-split artifacts are not evidence for the present paper's main claims. [Archived pilot documentation](docs/legacy/README.md) is labeled accordingly.
 
----
+## Fixed Uneme partitions
 
-## Split Regimes
+| Style | Training manifest | Eligible training audio | Development | Test |
+|---|---:|---:|---:|---:|
+| Naturalistic | 3,201 | 3,201 | 402 | 398 |
+| Constrained: careful repetitions | 1,707 | 1,705 | 215 | 210 |
+| Mixed union | 4,908 | 4,906 | 617 | 608 |
 
-### 1. Main Split (Primary Benchmark)
+Grouping uses session and original timestamp boundaries, with one frozen assignment shared across conditions. Speakers and sessions overlap across partitions: **this is not unseen-speaker/session evaluation**. Mixed rows are unions, not extra data. Two over-30-second constrained training clips are filtered; all test recordings and full errors are retained. Read speech is not included in the current constrained subset.
 
-**Purpose:** Evaluate generalization to realistic natural speech
+The source stage uses a 200-hour cleaned **NaijaVoices Yoruba** subset (202,334 training rows; 998 fixed development rows), not the legacy Common Voice pilot. All tokenizer/FOCUS text comes from training transcripts only.
 
-| Split | Content                    |
-| ----- | -------------------------- |
-| Train | Constrained + Naturalistic |
-| Dev   | Naturalistic only          |
-| Test  | Naturalistic only          |
+## Validation without training or private data
 
-Location:
-
-```
-data/metadata/main/
-```
-
----
-
-### 2. Reverse Auxiliary Split
-
-**Purpose:** Evaluate reverse generalization (natural → constrained)
-
-| Split | Content           |
-| ----- | ----------------- |
-| Train | Naturalistic only |
-| Dev   | Naturalistic only |
-| Test  | Constrained only  |
-
-Location:
-
-```
-data/metadata/reverse_aux/
+```bash
+python -m unittest discover -s tests -v
+python study/tools/validate_results.py
 ```
 
----
-
-### 3. Mixed → Constrained Auxiliary Split
-
-**Purpose:** Evaluate robustness of mixed-style training on constrained speech
-
-| Split | Content                            |
-| ----- | ---------------------------------- |
-| Train | Mixed (Constrained + Naturalistic) |
-| Dev   | Mixed (Constrained + Naturalistic) |
-| Test  | Constrained only                   |
-
-Location:
-
-```
-data/metadata/mixed_to_constrained_aux/
-```
-
----
-
-## Experiment Matrix
-
-### Tier 1: Core Experiments (Primary Results)
-
-These directly test the paper’s main claim (evaluation on **naturalistic** speech).
-
-#### E1 — Naturalistic → Naturalistic (Baseline)
-
-* Train: naturalistic only
-* Test: naturalistic
-* Split: `main`
-
-#### E2 — Constrained → Naturalistic
-
-* Train: constrained only
-* Test: naturalistic
-* Split: `main`
-
-#### E3 — Mixed → Naturalistic
-
-* Train: constrained + naturalistic
-* Test: naturalistic
-* Split: `main`
-
----
-
-### Tier 2: Auxiliary (Non-transfer)
-
-These provide supporting evidence under constrained evaluation.
-
-#### E4 — Naturalistic → Constrained
-
-* Train: naturalistic
-* Test: constrained
-* Split: `reverse_aux`
-
-#### E5 — Mixed → Constrained
-
-* Train: mixed
-* Test: constrained
-* Split: `mixed_to_constrained_aux`
-
-#### E11 — Constrained → Constrained
-
-* Train/dev/test: constrained only
-* Split: `mixed_to_constrained_aux`
-* Speaker-overlap diagnostic
-
----
-
-### Tier 3: Cross-lingual Transfer (Primary + Supplementary)
-
-#### Primary (Naturalistic Target)
-
-These are **central to the paper**.
-
-#### E6 — Transfer + Naturalistic → Naturalistic
-
-* Split: `main`
-
-#### E7 — Transfer + Constrained → Naturalistic
-
-* Split: `main`
-
-#### E8 — Transfer + Mixed → Naturalistic
-
-* Split: `main`
-
----
-
-#### Supplementary (Constrained Target Diagnostics)
-
-These test whether transfer appears stronger under easier evaluation conditions.
-
-#### E9 — Transfer + Naturalistic → Constrained
-
-* Split: `reverse_aux`
-
-#### E10 — Transfer + Mixed → Constrained
-
-* Split: `mixed_to_constrained_aux`
-
-#### E12 — Transfer + Constrained → Constrained
-
-* Split: `mixed_to_constrained_aux`
-* Speaker-overlap diagnostic
-
----
-
-## Models
-
-Two model families:
-
-1. **Whisper-style (Seq2Seq)**
-2. **Wav2Vec2 / MMS-style (CTC)** (I am consedering running this too, if important) 
-
----
-
-## Evaluation Metrics
-
-For all experiments:
-
-* **WER (Word Error Rate)**
-* **CER (Character Error Rate)**
-  
-
-Also store:
-
-* predictions
-* references
-* metadata (style, speaker, session)
-
----
-
-## Experiment Naming Convention
-
-```
-W_E1_nat2nat_main_noXfer
-W_E2_cons2nat_main_noXfer
-W_E3_mix2nat_main_noXfer
-W_E6_nat2nat_main_xfer
-W_E7_cons2nat_main_xfer
-W_E8_mix2nat_main_xfer
-W_E9_nat2cons_rev_xfer
-W_E10_mix2cons_aux_xfer
-W_E11_cons2cons_aux_noXfer
-W_E12_cons2cons_aux_xfer
-```
-
-For MMS:
-
-```
-M_E1_...
-```
-
----
-
-## Execution Order (IMPORTANT)
-
-### Phase 1 — Core validation
-
-1. E1 (baseline)
-2. E2 (key failure case)
-3. E3 (robustness)
-
-### Phase 2 — Auxiliary (non-transfer)
-
-4. E4
-5. E5
-
-### Phase 3 — Transfer (primary)
-
-6. E6
-7. E7
-8. E8
-
-### Phase 4 — Transfer diagnostics (supplementary)
-
-9. E9
-10. E10
-
-### Phase 5 - Constrained-only controls
-
-11. E11
-12. E12
-
----
-
-## Key Comparisons
-
-* **E2 vs E1** → does constrained fail on naturalistic?
-* **E3 vs E2** → does mixed training help?
-* **E7 vs E6** → does transfer survive style mismatch?
-* **E8 vs E7** → does mixed stabilize transfer?
-* **E6 vs E9** → does transfer perform better on constrained vs naturalistic?
-* **E8 vs E10** → does mixed transfer benefit more on constrained?
-* **E11 vs E5** → does mixed training improve constrained evaluation?
-* **E12 vs E11** → does transfer help in constrained-only training and evaluation?
-
----
-
-## Expected Findings
-
-* Constrained-trained models degrade on naturalistic speech
-* Mixed training improves robustness
-* Transfer gains are **stronger under constrained evaluation**
-* Transfer gains weaken or become unstable under naturalistic evaluation
-* Evaluation on constrained speech overestimates real-world performance
-
----
-
-
-
----
-
-## Outputs
-
-Each experiment save:
-
-* model checkpoints
-* WER/CER results
-* predictions
-* logs
-
-All outputs go to:
-
-```
-results/<experiment_id>/
-```
-
----
-
-## Final Note
-
-The **main split (E1–E3, E6–E8)** drives the paper’s contribution.
-
-Experiments targeting constrained speech (E4, E5, E9-E12) are included as **diagnostic and supplementary analyses** to contextualize performance differences across evaluation conditions. E11/E12 are speaker-overlap diagnostics, not unseen-speaker evaluations.
-
-Focus on clarity, reproducibility, and clean comparisons.
+The public repository includes code and aggregate evidence only. It does not release Uneme recordings, transcripts, saved predictions, model weights, or the current manuscript. Consent/approval/access arrangements and the exact experimental toolkit revision remain author responsibilities; no permissions or revision hashes are invented here.

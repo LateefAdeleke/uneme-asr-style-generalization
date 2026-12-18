@@ -21,6 +21,8 @@ def _levenshtein(a: List[str], b: List[str]) -> int:
 def wer(references: Iterable[str], hypotheses: Iterable[str]) -> float:
     refs = list(references)
     hyps = list(hypotheses)
+    if len(refs) != len(hyps):
+        raise ValueError("References and hypotheses must have equal lengths")
     total_words = 0
     total_errs = 0
     for ref, hyp in zip(refs, hyps):
@@ -28,12 +30,16 @@ def wer(references: Iterable[str], hypotheses: Iterable[str]) -> float:
         hyp_words = hyp.split()
         total_words += len(ref_words)
         total_errs += _levenshtein(ref_words, hyp_words)
-    return float(total_errs) / max(total_words, 1)
+    if total_words == 0:
+        raise ValueError("WER is undefined without reference words")
+    return float(total_errs) / total_words
 
 
 def cer(references: Iterable[str], hypotheses: Iterable[str]) -> float:
     refs = list(references)
     hyps = list(hypotheses)
+    if len(refs) != len(hyps):
+        raise ValueError("References and hypotheses must have equal lengths")
     total_chars = 0
     total_errs = 0
     for ref, hyp in zip(refs, hyps):
@@ -41,4 +47,7 @@ def cer(references: Iterable[str], hypotheses: Iterable[str]) -> float:
         hyp_chars = list(hyp)
         total_chars += len(ref_chars)
         total_errs += _levenshtein(ref_chars, hyp_chars)
-    return float(total_errs) / max(total_chars, 1)
+    if total_chars == 0:
+        raise ValueError("CER is undefined without reference characters")
+    return float(total_errs) / total_chars
+

@@ -1,0 +1,57 @@
+strategy,tokenizer,approach,training_composition,evaluation_style,seed,cer_percent,wer_percent
+original_direct,Original tokenizer,Direct Uneme fine-tuning,Naturalistic only,Naturalistic,42,43.2441,90.37
+original_direct,Original tokenizer,Direct Uneme fine-tuning,Naturalistic only,Naturalistic,43,43.3019,90.49
+original_direct,Original tokenizer,Direct Uneme fine-tuning,Naturalistic only,Constrained,42,40.0033,88.44
+original_direct,Original tokenizer,Direct Uneme fine-tuning,Naturalistic only,Constrained,43,41.2868,90.55
+original_direct,Original tokenizer,Direct Uneme fine-tuning,Constrained only,Naturalistic,42,56.5989,99.53
+original_direct,Original tokenizer,Direct Uneme fine-tuning,Constrained only,Naturalistic,43,57.144,98.51
+original_direct,Original tokenizer,Direct Uneme fine-tuning,Constrained only,Constrained,42,30.0477,72.58
+original_direct,Original tokenizer,Direct Uneme fine-tuning,Constrained only,Constrained,43,30.0971,73.98
+original_direct,Original tokenizer,Direct Uneme fine-tuning,Mixed,Naturalistic,42,43.6075,90.49
+original_direct,Original tokenizer,Direct Uneme fine-tuning,Mixed,Naturalistic,43,43.5415,89.98
+original_direct,Original tokenizer,Direct Uneme fine-tuning,Mixed,Constrained,42,30.9857,74.69
+original_direct,Original tokenizer,Direct Uneme fine-tuning,Mixed,Constrained,43,30.7389,73.98
+original_direct,Original tokenizer,Direct Uneme fine-tuning,Mixed,Balanced,42,37.2966,82.59
+original_direct,Original tokenizer,Direct Uneme fine-tuning,Mixed,Balanced,43,37.1402,81.98
+original_transfer,Original tokenizer,Yoruba 200h sequential transfer,Naturalistic only,Naturalistic,42,42.476,90.29
+original_transfer,Original tokenizer,Yoruba 200h sequential transfer,Naturalistic only,Naturalistic,43,42.0961,90.21
+original_transfer,Original tokenizer,Yoruba 200h sequential transfer,Naturalistic only,Constrained,42,38.8679,87.97
+original_transfer,Original tokenizer,Yoruba 200h sequential transfer,Naturalistic only,Constrained,43,38.6539,89.22
+original_transfer,Original tokenizer,Yoruba 200h sequential transfer,Constrained only,Naturalistic,42,57.4744,100.94
+original_transfer,Original tokenizer,Yoruba 200h sequential transfer,Constrained only,Naturalistic,43,59.4813,103.38
+original_transfer,Original tokenizer,Yoruba 200h sequential transfer,Constrained only,Constrained,42,29.5376,73.91
+original_transfer,Original tokenizer,Yoruba 200h sequential transfer,Constrained only,Constrained,43,30.4427,73.52
+original_transfer,Original tokenizer,Yoruba 200h sequential transfer,Mixed,Naturalistic,42,42.5339,89.35
+original_transfer,Original tokenizer,Yoruba 200h sequential transfer,Mixed,Naturalistic,43,42.9468,90.88
+original_transfer,Original tokenizer,Yoruba 200h sequential transfer,Mixed,Constrained,42,30.6237,73.98
+original_transfer,Original tokenizer,Yoruba 200h sequential transfer,Mixed,Constrained,43,30.2287,75.0
+original_transfer,Original tokenizer,Yoruba 200h sequential transfer,Mixed,Balanced,42,36.5788,81.67
+original_transfer,Original tokenizer,Yoruba 200h sequential transfer,Mixed,Balanced,43,36.5878,82.94
+focus_direct,Shared FOCUS tokenizer,Direct Uneme fine-tuning,Naturalistic only,Naturalistic,42,42.6577,87.5
+focus_direct,Shared FOCUS tokenizer,Direct Uneme fine-tuning,Naturalistic only,Naturalistic,43,42.6165,88.92
+focus_direct,Shared FOCUS tokenizer,Direct Uneme fine-tuning,Naturalistic only,Constrained,42,40.6615,88.52
+focus_direct,Shared FOCUS tokenizer,Direct Uneme fine-tuning,Naturalistic only,Constrained,43,40.0362,88.75
+focus_direct,Shared FOCUS tokenizer,Direct Uneme fine-tuning,Constrained only,Naturalistic,42,53.9065,99.1
+focus_direct,Shared FOCUS tokenizer,Direct Uneme fine-tuning,Constrained only,Naturalistic,43,54.3608,99.02
+focus_direct,Shared FOCUS tokenizer,Direct Uneme fine-tuning,Constrained only,Constrained,42,30.0477,74.61
+focus_direct,Shared FOCUS tokenizer,Direct Uneme fine-tuning,Constrained only,Constrained,43,29.7515,74.92
+focus_direct,Shared FOCUS tokenizer,Direct Uneme fine-tuning,Mixed,Naturalistic,42,42.0301,87.85
+focus_direct,Shared FOCUS tokenizer,Direct Uneme fine-tuning,Mixed,Naturalistic,43,43.6571,88.29
+focus_direct,Shared FOCUS tokenizer,Direct Uneme fine-tuning,Mixed,Constrained,42,29.7351,73.28
+focus_direct,Shared FOCUS tokenizer,Direct Uneme fine-tuning,Mixed,Constrained,43,28.8958,73.83
+focus_direct,Shared FOCUS tokenizer,Direct Uneme fine-tuning,Mixed,Balanced,42,35.8826,80.57
+focus_direct,Shared FOCUS tokenizer,Direct Uneme fine-tuning,Mixed,Balanced,43,36.2765,81.06
+focus_transfer,Shared FOCUS tokenizer,Yoruba 200h sequential transfer,Naturalistic only,Naturalistic,42,41.3033,87.26
+focus_transfer,Shared FOCUS tokenizer,Yoruba 200h sequential transfer,Naturalistic only,Naturalistic,43,41.9227,88.4
+focus_transfer,Shared FOCUS tokenizer,Yoruba 200h sequential transfer,Naturalistic only,Constrained,42,38.6704,90.0
+focus_transfer,Shared FOCUS tokenizer,Yoruba 200h sequential transfer,Naturalistic only,Constrained,43,40.1514,89.77
+focus_transfer,Shared FOCUS tokenizer,Yoruba 200h sequential transfer,Constrained only,Naturalistic,42,54.1378,100.43
+focus_transfer,Shared FOCUS tokenizer,Yoruba 200h sequential transfer,Constrained only,Naturalistic,43,53.0311,98.19
+focus_transfer,Shared FOCUS tokenizer,Yoruba 200h sequential transfer,Constrained only,Constrained,42,28.7971,73.91
+focus_transfer,Shared FOCUS tokenizer,Yoruba 200h sequential transfer,Constrained only,Constrained,43,29.373,74.45
+focus_transfer,Shared FOCUS tokenizer,Yoruba 200h sequential transfer,Mixed,Naturalistic,42,41.295,87.7
+focus_transfer,Shared FOCUS tokenizer,Yoruba 200h sequential transfer,Mixed,Naturalistic,43,41.7493,85.85
+focus_transfer,Shared FOCUS tokenizer,Yoruba 200h sequential transfer,Mixed,Constrained,42,29.2579,72.42
+focus_transfer,Shared FOCUS tokenizer,Yoruba 200h sequential transfer,Mixed,Constrained,43,29.7351,71.56
+focus_transfer,Shared FOCUS tokenizer,Yoruba 200h sequential transfer,Mixed,Balanced,42,35.2764,80.06
+focus_transfer,Shared FOCUS tokenizer,Yoruba 200h sequential transfer,Mixed,Balanced,43,35.7422,78.71
