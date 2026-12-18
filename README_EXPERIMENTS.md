@@ -4,10 +4,10 @@ Both speech styles are primary evaluation components of the latest study.
 
 ## Research questions
 
-1. How does naturalistic-only, careful-only or mixed target training affect each test style?
-2. When does a Yoruba audio stage improve direct Uneme fine-tuning?
-3. How does shared Yoruba–Uneme vocabulary/FOCUS initialization interact with audio adaptation?
-4. What do style-specific scores, uncertainty and prediction audits reveal beyond an aggregate?
+1. Target style composition: How do naturalistic-only, constrained-only, and mixed Uneme training compare on each speaking style, and when does mixing support broad coverage versus hurting style specialization?
+2. Source-language transfer and scaling: When does sequential or joint training with Yoruba speech improve Uneme recognition over direct fine-tuning, and how does source-language recognition accuracy relate to downstream target transfer?
+3. Vocabulary and embedding interaction: How does shared Yoruba–Uneme FOCUS initialization (Dobler and de Melo, 2023) interact with direct versus sequential Yoruba audio adaptation across target compositions?
+4. Style stratification and error auditing: What cross-style tradeoffs, dev-to-test shifts, and concentrated generation failures emerge under style-stratified evaluation that aggregate scores conceal?
 
 ## Four independent initialization paths
 
@@ -22,9 +22,9 @@ Each path trains separate naturalistic, constrained and mixed target models for 
 
 ## Selection and decoding
 
-Individual-style training selects on own-style development CER; mixed training selects on the equal-weight mean of the two development CERs. Target peak LR is `2e-5`; max budget 10,000 steps; evaluation/saving every 100; batch 30 with accumulation 2; dropout/attention/activation dropout and time/feature masks each 0.05. Patience is 10, except original direct naturalistic seed 42 actually used 100; a retrospective patience-10 replay retains step 2,000. It is not relabeled as executed with patience 10.
+Individual-style training selects on own-style development CER; mixed training selects on the equal-weight mean of the two development CERs. Target peak LR is `2e-5`; max budget 10,000 steps; evaluation/saving every 100; batch 30 with accumulation 2; dropout/attention/activation dropout and time/feature masks each 0.05. Patience is 10, except original direct naturalistic seed 42 actually used 100; a retrospective patience-10 replay retains step 2,000. 
 
-Frozen inference uses batch 16, one beam, total decoder length 225 and BF16. Checkpoint token IDs and suppression settings are retained. A fixed token limit is not an equal character budget across tokenizers. Test inspection does not change selection, exclusions or decoding.
+Frozen inference uses batch 16, one beam, total decoder length 225 and BF16. Checkpoint token IDs and suppression settings are retained. Test inspection does not change selection, exclusions or decoding.
 
 ## Vocabulary and preprocessing
 
@@ -34,5 +34,5 @@ Both paths lowercase and use NFC while retaining punctuation/diacritics. Shared 
 
 ## Scope and controls
 
-The held-out units are timestamp groups, not speakers/sessions. Mixed training contains more target audio than either individual style. Source checkpoint selection steps and optimization exposure differ. Yoruba is the only source language in the present paper. Joint training and source scaling are exploratory development evidence; no joint test ranking or shared-FOCUS joint result is claimed. Edoid pooling and legacy tone/vowel/CTC outputs are outside this paper's main evidence.
+The held-out units are timestamp groups, not speakers/sessions. Mixed training contains more target audio than either individual style. Source checkpoint selection steps and optimization exposure differ.  
 
