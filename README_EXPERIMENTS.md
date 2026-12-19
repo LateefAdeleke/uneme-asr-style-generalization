@@ -6,7 +6,7 @@ Both speech styles are primary evaluation components of the latest study.
 
 1. Target style composition: How do naturalistic-only, constrained-only, and mixed Uneme training compare on each speaking style, and when does mixing support broad coverage versus hurting style specialization?
 2. Source-language transfer and scaling: When does sequential or joint training with Yoruba speech improve Uneme recognition over direct fine-tuning, and how does source-language recognition accuracy relate to downstream target transfer?
-3. Vocabulary and embedding interaction: How does shared Yoruba–Uneme FOCUS initialization (Dobler and de Melo, 2023) interact with direct versus sequential Yoruba audio adaptation across target compositions?
+3. Vocabulary and embedding interaction: How does shared Yoruba–Uneme FOCUS initialization interact with direct versus sequential Yoruba audio adaptation across target compositions?
 4. Style stratification and error auditing: What cross-style tradeoffs, dev-to-test shifts, and concentrated generation failures emerge under style-stratified evaluation that aggregate scores conceal?
 
 ## Four independent initialization paths
