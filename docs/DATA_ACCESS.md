@@ -1,6 +1,6 @@
 # Data access and governance
 
-This public repository distributes code, aggregate metrics and methodological records only. It does not grant access to, or assert permission to redistribute, Uneme audio, transcripts, saved predictions or model weights. 
+This public repository distributes code, aggregate metrics and methodological records only. It does not grant access to Uneme audio, transcripts, saved predictions or model weights. 
 
 Contact the repository owner about authorized access: ladeleke@ur.rochester.edu
 
