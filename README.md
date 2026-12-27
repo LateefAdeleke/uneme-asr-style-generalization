@@ -1,8 +1,8 @@
 # Uneme ASR: composition, adaptation and style generalization
 
-Which training strategy best supports a small documentation corpus containing naturalistic discourse and careful repetitions? The current study holds Whisper-small's backbone fixed and compares target composition, Yoruba audio adaptation, and shared vocabulary/FOCUS initialization.
+Which training strategy best supports a small documentation corpus containing naturalistic discourse and careful repetitions? This study holds Whisper-small's backbone fixed and compares target composition, cross-lingual audio adaptation, and shared vocabulary/FOCUS initialization.
 
-**Seed 42 is the primary test result; seed 43 is target-training replication.** Four strategies × three Uneme training compositions × two evaluation styles × two seeds give 48 test evaluations. Source checkpoints and shared initialization remain fixed across target seeds; this is not full-pipeline replication.
+**Seed 42 is the primary test result; seed 43 is target-training replication.** Four strategies × three Uneme training compositions × two evaluation styles × two seeds give 48 test evaluations. Source checkpoints and shared initialization remain fixed across target seeds.
 
 ## Main results
 
